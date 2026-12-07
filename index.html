@@ -243,6 +243,17 @@ input:hover:not(:focus),select:hover:not(:focus){border-color:color-mix(in srgb,
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--gold) 55%,transparent);border-radius:10px;border:2px solid var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{.hello,.hero:after,.card:before{display:none!important}section{animation:none!important}.tabs{position:static}}
+
+/* ===== Números na mesma família das letras ===== */
+html,body{font-variant-numeric:lining-nums}
+.sum b,.top b,.yr b,.mc .tt,.qrow b,#list .item b,.nums b,.item b{font-family:var(--fb);font-weight:600;font-variant-numeric:lining-nums tabular-nums;letter-spacing:0}
+.sum b{font-size:20px;line-height:1.2}
+.top b{font-size:16px}
+.yr b{font-size:19px}
+.mc .tt{font-size:19px}
+#list .item b{font-size:16px}
+.qrow b{font-size:20px}
+.rh,.dv h3,.mc h5{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body class="lock">
@@ -895,7 +906,7 @@ function boxes(doc,y,arr){var w=(182-(arr.length-1)*4)/arr.length;
   arr.forEach(function(a,i){var x=14+i*(w+4);doc.setFillColor(250,245,239);doc.setDrawColor(222,210,196);doc.roundedRect(x,y,w,20,2,2,"FD");
     doc.setFillColor(GD[0],GD[1],GD[2]);doc.rect(x+3,y,w-6,0.8,"F");
     doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(MU[0],MU[1],MU[2]);doc.text(a[0].toUpperCase(),x+w/2,y+7,{align:"center"});
-    doc.setFont("times","bold");doc.setFontSize(15);doc.setTextColor(PL[0],PL[1],PL[2]);doc.text(a[1],x+w/2,y+15.5,{align:"center"})});
+    doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(PL[0],PL[1],PL[2]);doc.text(a[1],x+w/2,y+15.5,{align:"center"})});
   return y+28}
 function foot(doc){var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(MU[0],MU[1],MU[2]);
   doc.text("J&K Perfumes e Acessórios",14,290);doc.text("Gerado em "+fmtDate(today()),105,290,{align:"center"});doc.text("Página "+i+" de "+n,196,290,{align:"right"})}}
